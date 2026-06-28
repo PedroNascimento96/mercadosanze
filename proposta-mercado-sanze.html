@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial — Mercado Sanzé · Fluxe</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #F24E00;
+    --orange-dim: rgba(242,78,0,0.08);
+    --bg: #0A0A0A;
+    --surface: #111111;
+    --surface2: #161616;
+    --border: rgba(255,255,255,0.07);
+    --text: #F0EDE8;
+    --muted: rgba(240,237,232,0.45);
+    --white: #ffffff;
+
+    /* spacing tokens */
+    --sp-xs:  12px;
+    --sp-sm:  20px;
+    --sp-md:  32px;
+    --sp-lg:  56px;
+    --sp-xl:  80px;
+    --sp-2xl: 112px;
+
+    /* layout */
+    --px: clamp(20px, 5vw, 80px);
+    --section-py: clamp(64px, 9vw, 112px);
+    --max-w: 1100px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  section { position: relative; z-index: 1; }
+
+  .container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 var(--px);
+  }
+
+  .section-pad { padding: var(--section-py) 0; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: clamp(80px, 12vw, 140px) var(--px) clamp(80px, 10vw, 120px);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: min(700px, 80vw);
+    height: min(700px, 80vw);
+    background: radial-gradient(circle, rgba(242,78,0,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--orange);
+    border-radius: 100px;
+    font-size: clamp(9px, 1.2vw, 11px);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: clamp(24px, 4vw, 40px);
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.1s forwards;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+    animation: pulse 2s ease infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .hero-label {
+    font-size: clamp(10px, 1.4vw, 12px);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: var(--sp-sm);
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-size: clamp(40px, 8vw, 96px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: clamp(20px, 3vw, 32px);
+    max-width: 820px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+
+  .hero-title span { color: var(--orange); display: block; }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px);
+    font-weight: 400;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.75;
+    margin-bottom: clamp(40px, 6vw, 64px);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(20px, 4vw, 40px);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 120px;
+  }
+
+  .hero-meta-item .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-meta-item .value {
+    font-size: clamp(13px, 1.6vw, 15px);
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1s forwards;
+  }
+
+  .scroll-hint span {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, var(--orange), transparent);
+    animation: scrollLine 2s ease infinite;
+  }
+
+  @keyframes scrollLine {
+    0%   { transform: scaleY(0); transform-origin: top; }
+    50%  { transform: scaleY(1); transform-origin: top; }
+    51%  { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ── TYPOGRAPHY SYSTEM ── */
+  .section-eyebrow {
+    font-size: clamp(9px, 1.1vw, 11px);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: var(--sp-sm);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 60px;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 4.5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: clamp(16px, 2.5vw, 28px);
+  }
+
+  .section-title span { color: var(--orange); }
+
+  .section-text {
+    font-size: clamp(14px, 1.6vw, 16px);
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: var(--sp-sm);
+  }
+
+  /* ── CONTEXT ── */
+  .context-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 7vw, 80px);
+    align-items: start;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  /* ── DELIVERIES ── */
+  .deliveries-bg {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .deliveries-header {
+    text-align: center;
+    margin-bottom: clamp(40px, 6vw, 70px);
+  }
+
+  .deliveries-header .section-eyebrow { justify-content: center; }
+  .deliveries-header .section-eyebrow::after { display: none; }
+  .deliveries-header .section-title { text-align: center; }
+
+  .deliveries-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .delivery-card {
+    background: var(--surface2);
+    padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 36px);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease;
+  }
+
+  .delivery-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .delivery-card:hover::before { transform: scaleX(1); }
+  .delivery-card:hover { background: #1a1a1a; }
+
+  .delivery-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--orange);
+    margin-bottom: clamp(16px, 2.5vw, 24px);
+    display: block;
+  }
+
+  .delivery-icon {
+    width: clamp(36px, 4vw, 48px);
+    height: clamp(36px, 4vw, 48px);
+    margin-bottom: clamp(16px, 2.5vw, 24px);
+  }
+
+  .delivery-title {
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .delivery-text {
+    font-size: clamp(13px, 1.4vw, 14px);
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* ── INSIGHTS ── */
+  .insights-list { display: flex; flex-direction: column; }
+
+  .insight-item {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: clamp(18px, 2.5vw, 28px) 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .insight-item:last-child { border-bottom: none; }
+
+  .insight-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+    margin-top: 8px;
+    justify-self: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 12px var(--orange);
+  }
+
+  .insight-text {
+    font-size: clamp(14px, 1.6vw, 16px);
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── INVESTMENT ── */
+  .investment-bg {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .investment-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+    margin-top: clamp(32px, 5vw, 60px);
+  }
+
+  .price-block {
+    padding: clamp(32px, 4.5vw, 56px);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .price-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 0% 0%, var(--orange-dim) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .price-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 14px;
+  }
+
+  .price-value {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .price-note {
+    font-size: clamp(12px, 1.4vw, 13px);
+    color: var(--muted);
+    margin-top: 16px;
+    line-height: 1.65;
+  }
+
+  .payment-grid { display: flex; flex-direction: column; gap: clamp(12px, 2vw, 20px); }
+
+  .payment-item {
+    padding: clamp(18px, 2.5vw, 24px) clamp(18px, 2.5vw, 28px);
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .payment-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--orange);
+  }
+
+  .payment-item-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 6px;
+  }
+
+  .payment-item-text {
+    font-size: clamp(13px, 1.4vw, 14px);
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── STEPS ── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: clamp(40px, 6vw, 60px);
+  }
+
+  .step-card {
+    padding: clamp(28px, 3.5vw, 40px) clamp(20px, 2.5vw, 28px);
+    background: var(--surface2);
+  }
+
+  .step-number {
+    font-size: clamp(40px, 5vw, 56px);
+    font-weight: 800;
+    color: rgba(242,78,0,0.12);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: clamp(12px, 2vw, 20px);
+  }
+
+  .step-title {
+    font-size: clamp(13px, 1.6vw, 15px);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .step-text {
+    font-size: clamp(12px, 1.3vw, 13px);
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: clamp(40px, 6vw, 60px) var(--px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-brand {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .footer-brand span { color: var(--orange); }
+
+  .footer-contact {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .footer-contact a {
+    color: var(--orange);
+    text-decoration: none;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+  .reveal-delay-4 { transition-delay: 0.32s; }
+
+  /* ── TABLET ── */
+  @media (max-width: 860px) {
+    .context-grid { grid-template-columns: 1fr; gap: clamp(32px, 5vw, 48px); }
+    .deliveries-grid { grid-template-columns: 1fr; gap: 2px; }
+    .investment-inner { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 540px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    .hero-meta { gap: 20px; }
+    .hero-meta-item { min-width: unset; }
+    .scroll-hint { display: none; }
+    footer { justify-content: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">Proposta Comercial · Fluxe Assessoria</div>
+  <div class="hero-label">Elaborado para Mercado Sanzé · Julho 2026</div>
+  <h1 class="hero-title">
+    Inauguração<br>
+    <span>Mercado Sanzé</span>
+  </h1>
+  <p class="hero-sub">
+    Cobertura completa da inauguração com stories em tempo real, fotografia profissional e imagens aéreas com drone.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="label">Data</span>
+      <span class="value">02 de Julho de 2026</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Duração</span>
+      <span class="value">3 horas de cobertura</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="label">Investimento</span>
+      <span class="value" style="color:var(--orange)">R$ 1.200,00</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Role para ver</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- CONTEXT -->
+<section class="section-pad">
+  <div class="container">
+    <div class="context-grid">
+      <div class="reveal">
+        <div class="section-eyebrow">Contexto</div>
+        <h2 class="section-title">O dia que marca o<span> início</span></h2>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <p class="section-text">A inauguração do Mercado Sanzé acontece no dia 2 de julho de 2026, em Coroa do Meio, Aracaju. O dia de abertura de um negócio é único e o material gerado nele vai muito além da data em si.</p>
+        <p class="section-text">Imagens bem produzidas constroem a primeira impressão da marca nas redes sociais, criam conteúdo reutilizável e posicionam o estabelecimento com credibilidade desde o primeiro dia.</p>
+        <p class="section-text">A Fluxe estará presente durante as 3 horas do evento com equipe completa e entrega profissional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DELIVERIES -->
+<section class="section-pad deliveries-bg">
+  <div class="container">
+    <div class="deliveries-header reveal">
+      <div class="section-eyebrow">O que a Fluxe entrega</div>
+      <h2 class="section-title">Três frentes de<span> cobertura</span></h2>
+    </div>
+    <div class="deliveries-grid">
+      <div class="delivery-card reveal reveal-delay-1">
+        <span class="delivery-num">01</span>
+        <svg class="delivery-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="10" stroke="#F24E00" stroke-width="2"/>
+          <circle cx="24" cy="24" r="4" fill="#F24E00"/>
+          <path d="M24 8v4M24 36v4M8 24h4M36 24h4" stroke="#F24E00" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3 class="delivery-title">Stories em Tempo Real</h3>
+        <p class="delivery-text">Cobertura ao vivo da inauguração nos stories: atmosfera, chegada dos convidados, bastidores, momentos de destaque e detalhes do espaço. O público acompanha a abertura em tempo real, ampliando o alcance do evento além de quem está presente.</p>
+      </div>
+      <div class="delivery-card reveal reveal-delay-2">
+        <span class="delivery-num">02</span>
+        <svg class="delivery-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="14" width="36" height="26" rx="2" stroke="#F24E00" stroke-width="2"/>
+          <circle cx="24" cy="27" r="7" stroke="#F24E00" stroke-width="2"/>
+          <circle cx="24" cy="27" r="3" fill="#F24E00"/>
+          <path d="M18 14V10h12v4" stroke="#F24E00" stroke-width="2"/>
+          <circle cx="37" cy="20" r="2" fill="#F24E00"/>
+        </svg>
+        <h3 class="delivery-title">Fotografia Profissional</h3>
+        <p class="delivery-text">Registro fotográfico completo da inauguração: espaço, produtos, equipe, convidados e momentos institucionais. Fotos tratadas e entregues após o evento, prontas para uso nas redes sociais e na comunicação do Mercado Sanzé.</p>
+      </div>
+      <div class="delivery-card reveal reveal-delay-3">
+        <span class="delivery-num">03</span>
+        <svg class="delivery-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 32V20" stroke="#F24E00" stroke-width="2" stroke-linecap="round"/>
+          <path d="M14 20h20" stroke="#F24E00" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="36" r="4" stroke="#F24E00" stroke-width="2"/>
+          <circle cx="10" cy="20" r="4" stroke="#F24E00" stroke-width="2"/>
+          <circle cx="38" cy="20" r="4" stroke="#F24E00" stroke-width="2"/>
+          <circle cx="10" cy="12" r="2" fill="#F24E00"/>
+          <circle cx="38" cy="12" r="2" fill="#F24E00"/>
+          <path d="M10 18v-4M38 18v-4" stroke="#F24E00" stroke-width="2"/>
+        </svg>
+        <h3 class="delivery-title">Imagens Aéreas com Drone</h3>
+        <p class="delivery-text">Captação aérea do espaço e da inauguração. As imagens de drone oferecem uma perspectiva diferenciada do local e geram conteúdo de alto impacto visual para as redes sociais e para a apresentação institucional do estabelecimento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="section-pad">
+  <div class="container">
+    <div class="context-grid">
+      <div class="reveal">
+        <div class="section-eyebrow">Por que registrar bem</div>
+        <h2 class="section-title">O que<span> identificamos</span></h2>
+        <p class="section-text" style="margin-top:16px">Inaugurações bem documentadas geram retorno de comunicação muito além da data. Cada imagem produzida nesse dia pode ser reaproveitada por meses.</p>
+      </div>
+      <div class="insights-list reveal reveal-delay-2">
+        <div class="insight-item">
+          <div class="insight-dot"></div>
+          <p class="insight-text">A inauguração é o momento de maior visibilidade orgânica de um negócio: registrar bem gera conteúdo de longo prazo</p>
+        </div>
+        <div class="insight-item">
+          <div class="insight-dot"></div>
+          <p class="insight-text">Stories em tempo real aumentam o alcance do evento e criam movimento nas redes antes mesmo do encerramento</p>
+        </div>
+        <div class="insight-item">
+          <div class="insight-dot"></div>
+          <p class="insight-text">Imagens de drone diferenciam a comunicação e posicionam o estabelecimento com mais profissionalismo</p>
+        </div>
+        <div class="insight-item">
+          <div class="insight-dot"></div>
+          <p class="insight-text">Fotografia profissional garante material pronto para uso imediato no perfil e nas campanhas futuras</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INVESTMENT -->
+<section class="section-pad investment-bg">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Investimento</div>
+      <h2 class="section-title">Condições de<span> pagamento</span></h2>
+    </div>
+    <div class="investment-inner">
+      <div class="price-block reveal reveal-delay-1">
+        <div class="price-label">Valor total</div>
+        <div class="price-value">R$ 1.200</div>
+        <p class="price-note">Cobertura completa de 3 horas: equipe, stories em tempo real, fotografia profissional, imagens aéreas com drone e entrega de todo o material tratado após o evento.</p>
+      </div>
+      <div class="payment-grid reveal reveal-delay-2">
+        <div class="payment-item">
+          <div class="payment-item-label">Pagamento à vista</div>
+          <p class="payment-item-text">50% no momento da aprovação da proposta e 50% após a entrega do material tratado.</p>
+        </div>
+        <div class="payment-item">
+          <div class="payment-item-label">Parcelado no cartão</div>
+          <p class="payment-item-text">Em até 3x com juros da operadora.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT STEPS -->
+<section class="section-pad">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-eyebrow" style="justify-content:center">
+        <span>Próximos passos</span>
+      </div>
+      <h2 class="section-title" style="text-align:center">Como<span> começamos</span></h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-number">01</div>
+        <h3 class="step-title">Aprovação</h3>
+        <p class="step-text">Você aprova a proposta e define a forma de pagamento. O primeiro pagamento de 50% confirma o agendamento.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-number">02</div>
+        <h3 class="step-title">Alinhamento</h3>
+        <p class="step-text">Alinhamos referências visuais e identidade de comunicação do Mercado Sanzé antes do evento.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-3">
+        <div class="step-number">03</div>
+        <h3 class="step-title">Cobertura</h3>
+        <p class="step-text">A equipe fica escalada para o dia 2 de julho. Cobertura completa durante as 3 horas da inauguração.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-4">
+        <div class="step-number">04</div>
+        <h3 class="step-title">Entrega</h3>
+        <p class="step-text">Fotos e imagens tratadas entregues após o evento. O saldo restante é quitado na entrega do material.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand"><span>Fluxe</span> Assessoria de Marketing e Vendas</div>
+  <div class="footer-contact">
+    <a href="mailto:agenciafluxe@gmail.com">agenciafluxe@gmail.com</a>
+    &nbsp;·&nbsp; Aracaju, SE &nbsp;·&nbsp; 2026
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => io.observe(r));
+</script>
+</body>
+</html>
